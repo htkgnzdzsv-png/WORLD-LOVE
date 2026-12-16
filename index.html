@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD LOVE ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#100b18;color:white}
+header{padding:22px;display:flex;justify-content:space-between;border-bottom:1px solid #392544}
+.logo{font-size:23px;font-weight:bold;color:#ff4c91}
+main{max-width:500px;margin:auto;padding:22px 16px 100px}
+button{border:0;cursor:pointer}
+.btn{background:linear-gradient(135deg,#ff3483,#a52cff);color:white;padding:14px 22px;border-radius:30px;font-weight:bold}
+.hero{text-align:center;padding:45px 10px}
+.hero h1{font-size:38px;margin:15px 0}
+.hero h1 span{color:#ff4c91}
+.hero p{color:#c0b4c9;line-height:1.7;margin:15px 0 25px}
+.heart{font-size:70px}
+.section{background:#1d1427;border:1px solid #392544;border-radius:20px;padding:22px;margin:18px 0}
+.section h2{margin-bottom:18px}
+input{width:100%;background:#100b18;border:1px solid #49314e;color:white;padding:15px;border-radius:12px;margin:8px 0}
+.full{width:100%;margin-top:12px}
+.hidden{display:none!important}
+.link{background:none;color:#ff66a3;padding:12px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#1b1224;display:flex;justify-content:space-around;padding:14px 2px;border-top:1px solid #49314e}
+nav button{background:none;color:white;font-size:12px}
+nav button.active{color:#ff4c91}
+.profile{text-align:center;padding:25px;background:#291b34;border-radius:18px;margin-top:15px}
+.avatar{font-size:65px;margin:12px}
+.chatbox{background:#100b18;padding:15px;border-radius:12px;min-height:100px;margin:15px 0}
+.small{color:#aaa;text-align:center;font-size:12px;margin:15px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">❤️ WORLD LOVE</div>
+<button class="btn" onclick="showPage('login')">Login</button>
+</header>
+
+<main>
+
+<div id="home">
+<div class="hero">
+<div class="heart">❤️</div>
+<h1>Find Your <span>World</span></h1>
+<p>Meet people, make friends and discover meaningful connections around the world.</p>
+<button class="btn" onclick="showPage('signup')">Get Started ❤️</button>
+</div>
+<div class="section">
+<h2>🌍 One World. Many Connections.</h2>
+<p>❤️ Find Love</p><br>
+<p>🤝 Make Friends</p><br>
+<p>💬 Chat Worldwide</p><br>
+<p>🌎 Meet Different Cultures</p>
+</div>
+</div>
+
+<div id="signup" class="hidden">
+<div class="section">
+<h2>Create Account ❤️</h2>
+<p class="small">Registration is for people aged 18+.</p>
+<input id="name" placeholder="Your Name">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="age" type="number" placeholder="Your Age">
+<button class="btn full" onclick="register()">Create Account</button>
+<button class="link" onclick="showPage('login')">Already registered? Login</button>
+</div>
+</div>
+
+<div id="login" class="hidden">
+<div class="section">
+<h2>Welcome Back ❤️</h2>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button class="btn full" onclick="login()">Login</button>
+<button class="link" onclick="showPage('signup')">Create Account</button>
+</div>
+</div>
+
+<div id="discover" class="hidden">
+<h2>🌍 Discover People</h2>
+<div class="profile">
+<div class="avatar">👤</div>
+<h2>Meet New People</h2>
+<p>Discover people around the world.</p>
+</div>
+</div>
+
+<div id="matches" class="hidden">
+<div class="section">
+<h2>💕 Your Matches</h2>
+<p>Start discovering people to find matches.</p>
+</div>
+</div>
+
+<div id="chat" class="hidden">
+<div class="section">
+<h2>💬 Messages</h2>
+<div class="chatbox" id="messages">Welcome to WORLD LOVE ❤️</div>
+<input id="messageInput" placeholder="Write a message...">
+<button class="btn full" onclick="sendMessage()">Send</button>
+</div>
+</div>
+
+<div id="profile" class="hidden">
+<div class="section">
+<h2>👤 My Profile</h2>
+<div class="avatar">👤</div>
+<h3 id="profileName">Guest User</h3>
+<p id="profileEmail">Not logged in</p>
+<button class="btn full" onclick="logout()">Logout</button>
+</div>
+</div>
+
+</main>
+
+<nav>
+<button class="active" onclick="navigate('home',this)">🏠<br>Home</button>
+<button onclick="navigate('discover',this)">🌍<br>Discover</button>
+<button onclick="navigate('matches',this)">💕<br>Matches</button>
+<button onclick="navigate('chat',this)">💬<br>Chat</button>
+<button onclick="navigate('profile',this)">👤<br>Profile</button>
+</nav>
+
+<script>
+const pages=['home','signup','login','discover','matches','chat','profile'];
+
+function showPage(page){
+pages.forEach(id=>document.getElementById(id).classList.add('hidden'));
+document.getElementById(page).classList.remove('hidden');
+window.scrollTo(0,0);
+}
+
+function navigate(page,button){
+showPage(page);
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+function register(){
+const name=document.getElementById('name').value.trim();
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const age=Number(document.getElementById('age').value);
+
+if(!name||!email||!password||!age){
+alert('Complete all fields');return;
+}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+alert('Enter a valid email');return;
+}
+if(password.length<8){
+alert('Password must be at least 8 characters');return;
+}
+if(age<18||age>120){
+alert('You must be 18 or older');return;
+}
+
+document.getElementById('profileName').textContent=name;
+document.getElementById('profileEmail').textContent=email;
+alert('Welcome to WORLD LOVE ❤️ Demo account created.');
+showPage('profile');
+}
+
+function login(){
+alert('Real login requires secure backend integration.');
+}
+
+function logout(){
+showPage('home');
+}
+
+function sendMessage(){
+const input=document.getElementById('messageInput');
+const value=input.value.trim();
+if(!value)return;
+const p=document.createElement('p');
+p.textContent='You: '+value;
+document.getElementById('messages').appendChild(p);
+input.value='';
+}
+</script>
+</body>
+</html>
